@@ -4,6 +4,12 @@ project(chat LANGUAGES CXX)
 find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
 
 qt_standard_project_setup()
+set(CMAKE_AUTORCC ON)
+
+set(MACOSX_BUNDLE_ICON_FILE chat.icns)
+set(app_icon_files ${CMAKE_CURRENT_SOURCE_DIR}/res/chat.icns global.h global.cpp)
+set_source_files_properties(${app_icon_files} PROPERTIES
+    MACOSX_PACKAGE_LOCATION "Resources")
 
 qt_add_executable(chat
     WIN32 MACOSX_BUNDLE
@@ -11,6 +17,19 @@ qt_add_executable(chat
     mainwindow.cpp
     mainwindow.h
     mainwindow.ui
+    logindialog.cpp
+    logindialog.h
+    logindialog.ui
+    registerdialog.cpp
+    registerdialog.h
+    registerdialog.ui
+    res/res.qrc
+    ${app_icon_files}
+)
+
+target_sources(chat
+    PRIVATE
+        rc.qrc
 )
 
 target_link_libraries(chat

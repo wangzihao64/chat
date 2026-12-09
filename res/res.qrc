@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="chat-icon.png">chat-icon.png</file>
+        <file alias="login-logo.png">login-logo.png</file>
+    </qresource>
+</RCC>

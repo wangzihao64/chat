@@ -1,0 +1,134 @@
+/* ============================================================
+ *  chat 应用样式表
+ *  配色：品牌主色 indigo -> violet 渐变 (#5b6cff -> #8b5cf6)
+ * ============================================================ */
+
+/* ---------- 全局字体与文字颜色 ---------- */
+QWidget {
+    font-family: "PingFang SC", "Microsoft YaHei", "Helvetica Neue", sans-serif;
+    font-size: 13px;
+    color: #2b2f3a;
+}
+
+/* ---------- 窗口 / 对话框背景 ---------- */
+QDialog,
+QMainWindow {
+    background-color: #f5f6fb;
+}
+
+QWidget#centralwidget {
+    background-color: #f5f6fb;
+}
+
+/* ---------- 文本标签 ---------- */
+QLabel {
+    background: transparent;
+    color: #4a4f5c;
+}
+
+/* “忘记密码”做成链接风格 */
+QLabel#label_3 {
+    color: #6c5ce7;
+    font-size: 12px;
+}
+
+/* ---------- 输入框 ---------- */
+QLineEdit {
+    background-color: #ffffff;
+    border: 1px solid #dcdfe8;
+    border-radius: 8px;
+    padding: 4px 10px;
+    selection-background-color: #6c5ce7;
+    selection-color: #ffffff;
+}
+
+QLineEdit:hover {
+    border-color: #b9bff0;
+}
+
+QLineEdit:focus {
+    border: 1px solid #6c5ce7;
+    background-color: #fbfbff;
+}
+
+/* ---------- 按钮基础样式 ---------- */
+QPushButton {
+    border-radius: 8px;
+    padding: 6px 18px;
+    font-size: 13px;
+    border: 1px solid #dcdfe8;
+    background-color: #ffffff;
+    color: #3a3f51;
+}
+
+QPushButton:hover {
+    background-color: #f2f3fa;
+}
+
+QPushButton:pressed {
+    background-color: #e7e9f5;
+}
+
+/* ---------- 主按钮：登陆 / 确认（品牌渐变） ---------- */
+QPushButton#login_btn,
+QPushButton#confirm_btn {
+    border: none;
+    color: #ffffff;
+    font-weight: 600;
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #5b6cff, stop:1 #8b5cf6);
+}
+
+QPushButton#login_btn:hover,
+QPushButton#confirm_btn:hover {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #4d5ef7, stop:1 #7c4ef0);
+}
+
+QPushButton#login_btn:pressed,
+QPushButton#confirm_btn:pressed {
+    background: qlineargradient(x1:0, y1:0, x2:1, y2:1,
+                                stop:0 #4353e8, stop:1 #6f43e0);
+}
+
+/* ---------- 次按钮：注册 / 取消（描边风格） ---------- */
+QPushButton#reg_btn,
+QPushButton#cancel_btn {
+    background-color: transparent;
+    color: #6c5ce7;
+    border: 1px solid #6c5ce7;
+}
+
+QPushButton#reg_btn:hover,
+QPushButton#cancel_btn:hover {
+    background-color: rgba(108, 92, 231, 0.08);
+}
+
+QPushButton#reg_btn:pressed,
+QPushButton#cancel_btn:pressed {
+    background-color: rgba(108, 92, 231, 0.16);
+}
+
+/* ---------- 获取验证码按钮（小号描边） ---------- */
+QPushButton#get_code_btn {
+    padding: 2px 12px;
+    border-radius: 8px;
+    color: #6c5ce7;
+    border: 1px solid #6c5ce7;
+    background-color: transparent;
+}
+
+QPushButton#get_code_btn:hover {
+    background-color: rgba(108, 92, 231, 0.08);
+}
+
+QPushButton#get_code_btn:pressed {
+    background-color: rgba(108, 92, 231, 0.16);
+}
+
+#err_tip[state='normal']{
+    color: green;
+}
+#err_tip[state='err']{
+    color: red;
+}
