@@ -1,13 +1,13 @@
 cmake_minimum_required(VERSION 3.19)
 project(chat LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Network)
 
 qt_standard_project_setup()
 set(CMAKE_AUTORCC ON)
 
 set(MACOSX_BUNDLE_ICON_FILE chat.icns)
-set(app_icon_files ${CMAKE_CURRENT_SOURCE_DIR}/res/chat.icns global.h global.cpp)
+set(app_icon_files ${CMAKE_CURRENT_SOURCE_DIR}/res/chat.icns global.h global.cpp singleton.h singleton.h singleton.h httpmgr.h httpmgr.cpp)
 set_source_files_properties(${app_icon_files} PROPERTIES
     MACOSX_PACKAGE_LOCATION "Resources")
 
@@ -36,6 +36,7 @@ target_link_libraries(chat
     PRIVATE
         Qt::Core
         Qt::Widgets
+        Qt::Network
 )
 
 install(TARGETS chat
